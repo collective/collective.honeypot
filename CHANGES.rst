@@ -10,6 +10,16 @@ Changelog
 
 .. towncrier release notes start
 
+5.0.1 (2026-12-04)
+------------------
+
+Bug fixes:
+
+
+- Fix ``TypeError`` in ``found_honeypot`` when the honeypot field is posted as a list of non-strings.
+  [szakitibi] (#47)
+
+
 5.0.0 (2026-05-13)
 ------------------
 
