@@ -4,7 +4,75 @@
 [build-system]
 requires = ["setuptools>=68.2,<83", "wheel"]
 
+# START-MARKER-MANUAL-CONFIG
+# Anything from here until END-MARKER-MANUAL-CONFIG
+# will be kept by plone.meta
 
+[project]
+name = "collective.honeypot"
+version = "5.0.2.dev0"
+description = "Anti-spam honeypot for Plone"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: Plone",
+    "Framework :: Plone :: 6.0",
+    "Framework :: Plone :: 6.1",
+    "Framework :: Plone :: 6.2",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: 3.9",
+]
+license = "GPL-2.0-only"
+dynamic = ["readme"]
+requires-python = ">=3.9"
+authors = [
+    {name = "Maurits van Rees",email = "maurits@vanrees.org"},
+]
+dependencies = [
+    "Products.CMFCore",
+    "Zope",
+    "lxml",
+    "plone.protect",
+    "plone.transformchain",
+    "plone.z3cform",
+    "repoze.xmliter",
+    "z3c.form",
+    "z3c.jbot",
+]
+keywords = [
+    "honeypot",
+    "antispam",
+    "form",
+    "protection",
+    "plone",
+]
+
+[project.entry-points."plone.autoinclude.plugin"]
+target = "plone"
+
+[project.optional-dependencies]
+test = [
+    "Products.CMFPlone",
+    "plone.app.discussion",
+    "plone.app.testing",
+    "plone.base",
+    "plone.restapi[test]",
+    "plone.testing",
+]
+
+[project.urls]
+Source = "https://github.com/collective/collective.honeypot"
+Issues = "https://github.com/collective/collective.honeypot/issues"
+Changelog = "https://github.com/collective/collective.honeypot/blob/master/CHANGES.rst"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "CHANGES.rst"]}
+# END-MARKER-MANUAL-CONFIG
 
 [tool.towncrier]
 directory = "news/"
@@ -132,6 +200,11 @@ ignore-packages = ['collective.easyform', 'plone.app.z3cform', 'plone.restapi', 
 #    "gitpython = ['git']",
 #    "pygithub = ['github']",
 #  ]
+#
+# The Zope and Plone mappings above are included by default. For a package
+# used outside the Zope world they are noise, and can be turned off with:
+#  [pyproject]
+#  plone_mappings = false
 ##
 
 [tool.check-manifest]
