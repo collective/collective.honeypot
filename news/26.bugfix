@@ -1,0 +1,2 @@
+Respond with 400 Bad Request, not 500, when the JSON body of a REST API POST is invalid or is not an object.
+[RenteriaMX]

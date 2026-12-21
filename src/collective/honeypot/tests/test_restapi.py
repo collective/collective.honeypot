@@ -67,3 +67,14 @@ class HoneypotRestApiTestCase(unittest.TestCase):
             },
         )
         self.assertEqual(response.status_code, 403)
+
+    def test_restapi_bad_json_is_bad_request(self):
+        """A JSON body that cannot be used as a form is a client error."""
+        self.api_session.auth = None
+        for body in ("[1]", '"a"', "no-json"):
+            response = self.api_session.post(
+                self.portal_url + "/@email-send",
+                data=body,
+                headers={"Content-Type": "application/json"},
+            )
+            self.assertEqual(response.status_code, 400, body)
