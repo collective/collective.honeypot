@@ -9,14 +9,17 @@ from collective.honeypot.config import HONEYPOT_FIELD
 from collective.honeypot.config import IGNORED_FORM_FIELDS
 from collective.honeypot.config import SPAMMER_LOG_LEVEL
 from copy import deepcopy
+from zExceptions import BadRequest
 from zExceptions import Forbidden
 from zope.globalrequest import getRequest
 from zope.i18n import translate
 
 try:
     from plone.restapi.deserializer import json_body
+    from plone.restapi.exceptions import DeserializationError
 except ImportError:
     json_body = None
+    DeserializationError = None
 
 
 def found_honeypot(form, required):
@@ -83,7 +86,10 @@ def get_form(request):
         and json_body
     ):
         # restapi post
-        form = json_body(request)
+        try:
+            form = json_body(request)
+        except DeserializationError as error:
+            raise BadRequest(str(error))
     if not form and isinstance(request, dict):
         form = request
 
